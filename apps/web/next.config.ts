@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
   ],
   serverExternalPackages: ["@prisma/client"],
   outputFileTracingIncludes: {
-    "/api/**": [
+    "/**": [
       "../../node_modules/.pnpm/@prisma+client*/node_modules/.prisma/client/**",
     ],
   },
