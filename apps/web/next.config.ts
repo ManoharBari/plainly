@@ -13,6 +13,11 @@ const nextConfig: NextConfig = {
     "@plainly/storage",
   ],
   serverExternalPackages: ["@prisma/client"],
+  outputFileTracingIncludes: {
+    "/api/**": [
+      "../../node_modules/.pnpm/@prisma+client*/node_modules/.prisma/client/**",
+    ],
+  },
 };
 
 export default withNextIntl(nextConfig);

@@ -34,7 +34,16 @@ export default function AuthCallbackPage() {
         });
 
         if (!res.ok) {
-          setError("Could not establish Plainly session.");
+          const errBody = (await res.json().catch(() => null)) as {
+            error?: string;
+            detail?: string;
+          } | null;
+          const reason = errBody?.detail ?? errBody?.error;
+          setError(
+            reason
+              ? `Could not establish Plainly session (${reason}).`
+              : "Could not establish Plainly session.",
+          );
           return;
         }
 
