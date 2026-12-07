@@ -6,7 +6,7 @@
   "packageManager": "pnpm@12.18.0",
   "scripts": {
     "dev": "pnpm --filter @plainly/web dev",
-    "build": "pnpm --filter \"./packages/*\" build && pnpm --filter @plainly/web build",
+    "build": "pnpm --filter \"@plainly/web^...\" build && pnpm --filter @plainly/web build",
     "lint": "pnpm -r lint",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",

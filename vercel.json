@@ -2,6 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "installCommand": "pnpm install",
-  "buildCommand": "pnpm --filter @plainly/db generate && pnpm --filter \"./packages/*\" build && pnpm --filter @plainly/web build",
+  "buildCommand": "pnpm --filter @plainly/db generate && pnpm --filter \"@plainly/web^...\" build && pnpm --filter @plainly/web build",
   "outputDirectory": "apps/web/.next"
 }
