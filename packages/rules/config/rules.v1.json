@@ -1,0 +1,442 @@
+{
+  "version": "1.0.0",
+  "reviewStatus": "pending_review",
+  "disclaimer": "PLACEHOLDER THRESHOLDS PENDING CLINICIAN REVIEW. Do not use for diagnosis or treatment without clinical sign-off.",
+  "sources": [
+    "ADA Standards of Care in Diabetes (2024)",
+    "AHA/ACC High Blood Pressure Guideline (2017)",
+    "ICMR Guidelines for Management of Type 2 Diabetes"
+  ],
+  "rules": [
+    {
+      "id": "fg_urgent_low",
+      "testCode": "FASTING_GLUCOSE",
+      "unit": "mg/dL",
+      "condition": { "max": 54, "maxInclusive": false },
+      "band": "URGENT",
+      "label": "Critically Low Fasting Sugar",
+      "source": "ADA Standards of Care in Diabetes (2024)",
+      "notes": "Level 2 hypoglycemia (<54 mg/dL); requires immediate attention."
+    },
+    {
+      "id": "fg_low",
+      "testCode": "FASTING_GLUCOSE",
+      "unit": "mg/dL",
+      "condition": { "min": 54, "minInclusive": true, "max": 70, "maxInclusive": false },
+      "band": "SEE_DOCTOR",
+      "label": "Low Fasting Sugar",
+      "source": "ADA Standards of Care in Diabetes (2024)",
+      "notes": "Below normal fasting range (54 to <70 mg/dL)."
+    },
+    {
+      "id": "fg_normal",
+      "testCode": "FASTING_GLUCOSE",
+      "unit": "mg/dL",
+      "condition": { "min": 70, "minInclusive": true, "max": 100, "maxInclusive": false },
+      "band": "NORMAL",
+      "label": "Normal Fasting Sugar",
+      "source": "ADA Standards of Care in Diabetes (2024)",
+      "notes": "Normal fasting plasma glucose (70 to <100 mg/dL)."
+    },
+    {
+      "id": "fg_watch",
+      "testCode": "FASTING_GLUCOSE",
+      "unit": "mg/dL",
+      "condition": { "min": 100, "minInclusive": true, "max": 126, "maxInclusive": false },
+      "band": "WATCH",
+      "label": "Prediabetic Fasting Range",
+      "source": "ADA Standards of Care in Diabetes (2024)",
+      "notes": "Impaired fasting glucose range (100 to <126 mg/dL)."
+    },
+    {
+      "id": "fg_high",
+      "testCode": "FASTING_GLUCOSE",
+      "unit": "mg/dL",
+      "condition": { "min": 126, "minInclusive": true },
+      "band": "SEE_DOCTOR",
+      "label": "Elevated Fasting Sugar (Diabetic Range)",
+      "source": "ADA Standards of Care in Diabetes (2024)",
+      "notes": "Fasting glucose >=126 mg/dL; discuss with a doctor."
+    },
+    {
+      "id": "pp_normal",
+      "testCode": "POSTPRANDIAL_GLUCOSE",
+      "unit": "mg/dL",
+      "condition": { "max": 140, "maxInclusive": false },
+      "band": "NORMAL",
+      "label": "Normal Post-Meal Sugar",
+      "source": "ADA Standards of Care in Diabetes (2024)",
+      "notes": "2-hour post-meal glucose <140 mg/dL."
+    },
+    {
+      "id": "pp_watch",
+      "testCode": "POSTPRANDIAL_GLUCOSE",
+      "unit": "mg/dL",
+      "condition": { "min": 140, "minInclusive": true, "max": 200, "maxInclusive": false },
+      "band": "WATCH",
+      "label": "Borderline Post-Meal Sugar",
+      "source": "ADA Standards of Care in Diabetes (2024)",
+      "notes": "Impaired glucose tolerance range (140 to <200 mg/dL)."
+    },
+    {
+      "id": "pp_high",
+      "testCode": "POSTPRANDIAL_GLUCOSE",
+      "unit": "mg/dL",
+      "condition": { "min": 200, "minInclusive": true },
+      "band": "SEE_DOCTOR",
+      "label": "High Post-Meal Sugar",
+      "source": "ADA Standards of Care in Diabetes (2024)",
+      "notes": "2-hour post-meal glucose >=200 mg/dL; discuss with a doctor."
+    },
+    {
+      "id": "hba1c_normal",
+      "testCode": "HBA1C",
+      "unit": "%",
+      "condition": { "max": 5.7, "maxInclusive": false },
+      "band": "NORMAL",
+      "label": "Normal HbA1c",
+      "source": "ADA Standards of Care in Diabetes (2024)",
+      "notes": "HbA1c below 5.7%."
+    },
+    {
+      "id": "hba1c_watch",
+      "testCode": "HBA1C",
+      "unit": "%",
+      "condition": { "min": 5.7, "minInclusive": true, "max": 6.5, "maxInclusive": false },
+      "band": "WATCH",
+      "label": "Prediabetic HbA1c Range",
+      "source": "ADA Standards of Care in Diabetes (2024)",
+      "notes": "HbA1c 5.7% to <6.5%."
+    },
+    {
+      "id": "hba1c_high",
+      "testCode": "HBA1C",
+      "unit": "%",
+      "condition": { "min": 6.5, "minInclusive": true },
+      "band": "SEE_DOCTOR",
+      "label": "Elevated HbA1c (Diabetic Range)",
+      "source": "ADA Standards of Care in Diabetes (2024)",
+      "notes": "HbA1c >=6.5%; discuss with a doctor."
+    },
+    {
+      "id": "bp_sys_low",
+      "testCode": "BP_SYSTOLIC",
+      "unit": "mmHg",
+      "condition": { "max": 90, "maxInclusive": false },
+      "band": "SEE_DOCTOR",
+      "label": "Low Blood Pressure",
+      "source": "AHA/ACC High Blood Pressure Guideline (2017)",
+      "notes": "Systolic BP <90 mmHg."
+    },
+    {
+      "id": "bp_sys_normal",
+      "testCode": "BP_SYSTOLIC",
+      "unit": "mmHg",
+      "condition": { "min": 90, "minInclusive": true, "max": 120, "maxInclusive": false },
+      "band": "NORMAL",
+      "label": "Normal Systolic BP",
+      "source": "AHA/ACC High Blood Pressure Guideline (2017)",
+      "notes": "Systolic BP 90 to <120 mmHg."
+    },
+    {
+      "id": "bp_sys_elevated",
+      "testCode": "BP_SYSTOLIC",
+      "unit": "mmHg",
+      "condition": { "min": 120, "minInclusive": true, "max": 130, "maxInclusive": false },
+      "band": "WATCH",
+      "label": "Elevated Systolic BP",
+      "source": "AHA/ACC High Blood Pressure Guideline (2017)",
+      "notes": "Systolic BP 120 to <130 mmHg."
+    },
+    {
+      "id": "bp_sys_stage1",
+      "testCode": "BP_SYSTOLIC",
+      "unit": "mmHg",
+      "condition": { "min": 130, "minInclusive": true, "max": 140, "maxInclusive": false },
+      "band": "WATCH",
+      "label": "Stage 1 High BP (Systolic)",
+      "source": "AHA/ACC High Blood Pressure Guideline (2017)",
+      "notes": "Systolic BP 130 to <140 mmHg."
+    },
+    {
+      "id": "bp_sys_stage2",
+      "testCode": "BP_SYSTOLIC",
+      "unit": "mmHg",
+      "condition": { "min": 140, "minInclusive": true, "max": 180, "maxInclusive": true },
+      "band": "SEE_DOCTOR",
+      "label": "Stage 2 High BP (Systolic)",
+      "source": "AHA/ACC High Blood Pressure Guideline (2017)",
+      "notes": "Systolic BP 140 to 180 mmHg."
+    },
+    {
+      "id": "bp_sys_crisis",
+      "testCode": "BP_SYSTOLIC",
+      "unit": "mmHg",
+      "condition": { "min": 180, "minInclusive": false },
+      "band": "URGENT",
+      "label": "Hypertensive Crisis (Systolic)",
+      "source": "AHA/ACC High Blood Pressure Guideline (2017)",
+      "notes": "Systolic BP >180 mmHg; seek urgent medical care."
+    },
+    {
+      "id": "bp_dia_low",
+      "testCode": "BP_DIASTOLIC",
+      "unit": "mmHg",
+      "condition": { "max": 60, "maxInclusive": false },
+      "band": "SEE_DOCTOR",
+      "label": "Low Blood Pressure",
+      "source": "AHA/ACC High Blood Pressure Guideline (2017)",
+      "notes": "Diastolic BP <60 mmHg."
+    },
+    {
+      "id": "bp_dia_normal",
+      "testCode": "BP_DIASTOLIC",
+      "unit": "mmHg",
+      "condition": { "min": 60, "minInclusive": true, "max": 80, "maxInclusive": false },
+      "band": "NORMAL",
+      "label": "Normal Diastolic BP",
+      "source": "AHA/ACC High Blood Pressure Guideline (2017)",
+      "notes": "Diastolic BP 60 to <80 mmHg."
+    },
+    {
+      "id": "bp_dia_stage1",
+      "testCode": "BP_DIASTOLIC",
+      "unit": "mmHg",
+      "condition": { "min": 80, "minInclusive": true, "max": 90, "maxInclusive": false },
+      "band": "WATCH",
+      "label": "Stage 1 High BP (Diastolic)",
+      "source": "AHA/ACC High Blood Pressure Guideline (2017)",
+      "notes": "Diastolic BP 80 to <90 mmHg."
+    },
+    {
+      "id": "bp_dia_stage2",
+      "testCode": "BP_DIASTOLIC",
+      "unit": "mmHg",
+      "condition": { "min": 90, "minInclusive": true, "max": 120, "maxInclusive": true },
+      "band": "SEE_DOCTOR",
+      "label": "Stage 2 High BP (Diastolic)",
+      "source": "AHA/ACC High Blood Pressure Guideline (2017)",
+      "notes": "Diastolic BP 90 to 120 mmHg."
+    },
+    {
+      "id": "bp_dia_crisis",
+      "testCode": "BP_DIASTOLIC",
+      "unit": "mmHg",
+      "condition": { "min": 120, "minInclusive": false },
+      "band": "URGENT",
+      "label": "Hypertensive Crisis (Diastolic)",
+      "source": "AHA/ACC High Blood Pressure Guideline (2017)",
+      "notes": "Diastolic BP >120 mmHg; seek urgent medical care."
+    },
+    {
+      "id": "hb_urgent_low",
+      "testCode": "HEMOGLOBIN",
+      "unit": "g/dL",
+      "condition": { "max": 7.0, "maxInclusive": false },
+      "band": "URGENT",
+      "label": "Critically Low Hemoglobin",
+      "source": "WHO Anemia Thresholds (Placeholder - Pending Clinician Review)",
+      "notes": "Hemoglobin <7.0 g/dL requires urgent medical review."
+    },
+    {
+      "id": "hb_low",
+      "testCode": "HEMOGLOBIN",
+      "unit": "g/dL",
+      "condition": { "min": 7.0, "minInclusive": true, "max": 12.0, "maxInclusive": false },
+      "band": "SEE_DOCTOR",
+      "label": "Low Hemoglobin",
+      "source": "WHO Adult Reference Range (Placeholder - Pending Clinician Review)",
+      "notes": "Hemoglobin 7.0 to <12.0 g/dL."
+    },
+    {
+      "id": "hb_normal",
+      "testCode": "HEMOGLOBIN",
+      "unit": "g/dL",
+      "condition": { "min": 12.0, "minInclusive": true, "max": 17.5, "maxInclusive": true },
+      "band": "NORMAL",
+      "label": "Normal Hemoglobin",
+      "source": "WHO Adult Reference Range (Placeholder - Pending Clinician Review)",
+      "notes": "Hemoglobin 12.0 to 17.5 g/dL."
+    },
+    {
+      "id": "hb_high",
+      "testCode": "HEMOGLOBIN",
+      "unit": "g/dL",
+      "condition": { "min": 17.5, "minInclusive": false },
+      "band": "SEE_DOCTOR",
+      "label": "Elevated Hemoglobin",
+      "source": "WHO Adult Reference Range (Placeholder - Pending Clinician Review)",
+      "notes": "Hemoglobin >17.5 g/dL."
+    },
+    {
+      "id": "wbc_low",
+      "testCode": "WBC_COUNT",
+      "unit": "/uL",
+      "condition": { "max": 4000, "maxInclusive": false },
+      "band": "SEE_DOCTOR",
+      "label": "Low WBC Count",
+      "source": "Standard Adult CBC Reference (Placeholder - Pending Clinician Review)",
+      "notes": "WBC <4,000 /uL."
+    },
+    {
+      "id": "wbc_normal",
+      "testCode": "WBC_COUNT",
+      "unit": "/uL",
+      "condition": { "min": 4000, "minInclusive": true, "max": 11000, "maxInclusive": true },
+      "band": "NORMAL",
+      "label": "Normal WBC Count",
+      "source": "Standard Adult CBC Reference (Placeholder - Pending Clinician Review)",
+      "notes": "WBC 4,000 to 11,000 /uL."
+    },
+    {
+      "id": "wbc_watch",
+      "testCode": "WBC_COUNT",
+      "unit": "/uL",
+      "condition": { "min": 11000, "minInclusive": false, "max": 20000, "maxInclusive": true },
+      "band": "WATCH",
+      "label": "Mildly Elevated WBC Count",
+      "source": "Standard Adult CBC Reference (Placeholder - Pending Clinician Review)",
+      "notes": "WBC >11,000 to 20,000 /uL."
+    },
+    {
+      "id": "wbc_high",
+      "testCode": "WBC_COUNT",
+      "unit": "/uL",
+      "condition": { "min": 20000, "minInclusive": false },
+      "band": "SEE_DOCTOR",
+      "label": "High WBC Count",
+      "source": "Standard Adult CBC Reference (Placeholder - Pending Clinician Review)",
+      "notes": "WBC >20,000 /uL."
+    },
+    {
+      "id": "plt_urgent_low",
+      "testCode": "PLATELET_COUNT",
+      "unit": "/uL",
+      "condition": { "max": 50000, "maxInclusive": false },
+      "band": "URGENT",
+      "label": "Critically Low Platelets",
+      "source": "Standard Adult CBC Reference (Placeholder - Pending Clinician Review)",
+      "notes": "Platelets <50,000 /uL require urgent medical attention."
+    },
+    {
+      "id": "plt_low",
+      "testCode": "PLATELET_COUNT",
+      "unit": "/uL",
+      "condition": { "min": 50000, "minInclusive": true, "max": 150000, "maxInclusive": false },
+      "band": "SEE_DOCTOR",
+      "label": "Low Platelet Count",
+      "source": "Standard Adult CBC Reference (Placeholder - Pending Clinician Review)",
+      "notes": "Platelets 50,000 to <150,000 /uL."
+    },
+    {
+      "id": "plt_normal",
+      "testCode": "PLATELET_COUNT",
+      "unit": "/uL",
+      "condition": { "min": 150000, "minInclusive": true, "max": 450000, "maxInclusive": true },
+      "band": "NORMAL",
+      "label": "Normal Platelet Count",
+      "source": "Standard Adult CBC Reference (Placeholder - Pending Clinician Review)",
+      "notes": "Platelets 150,000 to 450,000 /uL."
+    },
+    {
+      "id": "plt_high",
+      "testCode": "PLATELET_COUNT",
+      "unit": "/uL",
+      "condition": { "min": 450000, "minInclusive": false },
+      "band": "SEE_DOCTOR",
+      "label": "Elevated Platelet Count",
+      "source": "Standard Adult CBC Reference (Placeholder - Pending Clinician Review)",
+      "notes": "Platelets >450,000 /uL."
+    },
+    {
+      "id": "rbc_low",
+      "testCode": "RBC_COUNT",
+      "unit": "million/uL",
+      "condition": { "max": 3.8, "maxInclusive": false },
+      "band": "SEE_DOCTOR",
+      "label": "Low RBC Count",
+      "source": "Standard Adult CBC Reference (Placeholder - Pending Clinician Review)",
+      "notes": "RBC <3.8 million/uL."
+    },
+    {
+      "id": "rbc_normal",
+      "testCode": "RBC_COUNT",
+      "unit": "million/uL",
+      "condition": { "min": 3.8, "minInclusive": true, "max": 5.9, "maxInclusive": true },
+      "band": "NORMAL",
+      "label": "Normal RBC Count",
+      "source": "Standard Adult CBC Reference (Placeholder - Pending Clinician Review)",
+      "notes": "RBC 3.8 to 5.9 million/uL."
+    },
+    {
+      "id": "rbc_high",
+      "testCode": "RBC_COUNT",
+      "unit": "million/uL",
+      "condition": { "min": 5.9, "minInclusive": false },
+      "band": "SEE_DOCTOR",
+      "label": "Elevated RBC Count",
+      "source": "Standard Adult CBC Reference (Placeholder - Pending Clinician Review)",
+      "notes": "RBC >5.9 million/uL."
+    },
+    {
+      "id": "hct_low",
+      "testCode": "HEMATOCRIT",
+      "unit": "%",
+      "condition": { "max": 36, "maxInclusive": false },
+      "band": "SEE_DOCTOR",
+      "label": "Low Hematocrit (PCV)",
+      "source": "Standard Adult CBC Reference (Placeholder - Pending Clinician Review)",
+      "notes": "Hematocrit <36%."
+    },
+    {
+      "id": "hct_normal",
+      "testCode": "HEMATOCRIT",
+      "unit": "%",
+      "condition": { "min": 36, "minInclusive": true, "max": 50, "maxInclusive": true },
+      "band": "NORMAL",
+      "label": "Normal Hematocrit (PCV)",
+      "source": "Standard Adult CBC Reference (Placeholder - Pending Clinician Review)",
+      "notes": "Hematocrit 36% to 50%."
+    },
+    {
+      "id": "hct_high",
+      "testCode": "HEMATOCRIT",
+      "unit": "%",
+      "condition": { "min": 50, "minInclusive": false },
+      "band": "SEE_DOCTOR",
+      "label": "Elevated Hematocrit (PCV)",
+      "source": "Standard Adult CBC Reference (Placeholder - Pending Clinician Review)",
+      "notes": "Hematocrit >50%."
+    },
+    {
+      "id": "mcv_low",
+      "testCode": "MCV",
+      "unit": "fL",
+      "condition": { "max": 80, "maxInclusive": false },
+      "band": "SEE_DOCTOR",
+      "label": "Low MCV",
+      "source": "Standard Adult CBC Reference (Placeholder - Pending Clinician Review)",
+      "notes": "MCV <80 fL."
+    },
+    {
+      "id": "mcv_normal",
+      "testCode": "MCV",
+      "unit": "fL",
+      "condition": { "min": 80, "minInclusive": true, "max": 100, "maxInclusive": true },
+      "band": "NORMAL",
+      "label": "Normal MCV",
+      "source": "Standard Adult CBC Reference (Placeholder - Pending Clinician Review)",
+      "notes": "MCV 80 to 100 fL."
+    },
+    {
+      "id": "mcv_high",
+      "testCode": "MCV",
+      "unit": "fL",
+      "condition": { "min": 100, "minInclusive": false },
+      "band": "SEE_DOCTOR",
+      "label": "Elevated MCV",
+      "source": "Standard Adult CBC Reference (Placeholder - Pending Clinician Review)",
+      "notes": "MCV >100 fL."
+    }
+  ]
+}

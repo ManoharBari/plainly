@@ -1,0 +1,137 @@
+{
+  "version": "1.0.0",
+  "reviewStatus": "pending_review",
+  "disclaimer": "PLACEHOLDER RED-FLAG RULES PENDING CLINICIAN REVIEW.",
+  "rules": [
+    {
+      "id": "rf_chest_pain",
+      "category": "cardiac",
+      "action": "CALL_112_NOW",
+      "patterns": {
+        "en": ["chest pain", "chest pressure", "chest tightness", "crushing chest", "pain radiating to arm", "pain in left arm", "jaw pain with chest"],
+        "hi": ["सीने में दर्द", "छाती में दर्द", "सीने में दबाव", "सीने में जकड़न", "बाएं हाथ में दर्द"],
+        "mr": ["छातीत दुखणे", "छातीत वेदना", "छातीत दडपण", "डाव्या हातात दुखणे"]
+      }
+    },
+    {
+      "id": "rf_breathlessness",
+      "category": "respiratory",
+      "action": "CALL_112_NOW",
+      "patterns": {
+        "en": ["severe breathlessness", "can't breathe", "cannot breathe", "shortness of breath", "gasping for air", "trouble breathing", "hard to breathe"],
+        "hi": ["सांस लेने में तकलीफ", "सांस फूलना", "सांस नहीं आ रही", "दम घुट रहा"],
+        "mr": ["धाप लागणे", "श्वास घेण्यास त्रास", "श्वास अडकणे", "दम लागणे"]
+      }
+    },
+    {
+      "id": "rf_fainting",
+      "category": "neurological",
+      "action": "CALL_112_NOW",
+      "patterns": {
+        "en": ["fainted", "fainting", "passed out", "unconscious", "blacked out", "loss of consciousness", "unresponsive"],
+        "hi": ["बेहोश", "बेहोशी", "चक्कर आकर गिर", "होश खो"],
+        "mr": ["बेशुद्ध", "चक्कर येऊन पड", "शुद्ध हरपली"]
+      }
+    },
+    {
+      "id": "rf_stroke_weakness",
+      "category": "stroke",
+      "action": "CALL_112_NOW",
+      "patterns": {
+        "en": ["weakness on one side", "one side numb", "arm weakness", "leg weakness", "cannot lift arm", "paralysis"],
+        "hi": ["एक तरफ कमजोरी", "एक तरफ सुन्न", "हाथ नहीं उठ रहा", "लकवा"],
+        "mr": ["एका बाजूला अशक्तपणा", "एका बाजूला बधिरपणा", "हात उचलता येत नाही", "पक्षाघात"]
+      }
+    },
+    {
+      "id": "rf_facial_droop",
+      "category": "stroke",
+      "action": "CALL_112_NOW",
+      "patterns": {
+        "en": ["facial droop", "face drooping", "mouth crooked", "face twisted", "smile uneven"],
+        "hi": ["चेहरा टेढ़ा", "मुंह टेढ़ा", "चेहरा लटक"],
+        "mr": ["चेहरा वाकडा", "तोंड वाकडे"]
+      }
+    },
+    {
+      "id": "rf_slurred_speech",
+      "category": "stroke",
+      "action": "CALL_112_NOW",
+      "patterns": {
+        "en": ["slurred speech", "cannot speak", "trouble speaking", "words jumbled", "speech unclear"],
+        "hi": ["बोलने में दिक्कत", "जुबान लड़खड़ा", "बोल नहीं पा"],
+        "mr": ["बोलताना अडखळ", "बोलता येत नाही", "शब्द अस्पष्ट"]
+      }
+    },
+    {
+      "id": "rf_severe_headache",
+      "category": "neurological",
+      "action": "CALL_112_NOW",
+      "patterns": {
+        "en": ["worst headache", "sudden severe headache", "thunderclap headache", "unbearable headache"],
+        "hi": ["अचानक तेज सिरदर्द", "असहनीय सिरदर्द", "बहुत तेज सिर दर्द"],
+        "mr": ["अचानक तीव्र डोकेदुखी", "असह्य डोकेदुखी"]
+      }
+    },
+    {
+      "id": "rf_vision_loss",
+      "category": "neurological",
+      "action": "CALL_112_NOW",
+      "patterns": {
+        "en": ["sudden vision loss", "cannot see", "lost vision", "blindness", "sudden blurry vision"],
+        "hi": ["अचानक दिखना बंद", "आंखों की रोशनी गई", "दिखाई नहीं दे रहा"],
+        "mr": ["अचानक दिसणे बंद", "दृष्टी गेली", "काहीच दिसत नाही"]
+      }
+    },
+    {
+      "id": "rf_confusion",
+      "category": "neurological",
+      "action": "CALL_112_NOW",
+      "patterns": {
+        "en": ["confused", "confusion", "disoriented", "not making sense", "delirious"],
+        "hi": ["भ्रम", "बहकी बातें", "पहचान नहीं पा रहा", "दिमाग काम नहीं कर रहा"],
+        "mr": ["गोंधळलेला", "ओळखता येत नाही", "भ्रम होणे"]
+      }
+    },
+    {
+      "id": "rf_seizure",
+      "category": "neurological",
+      "action": "CALL_112_NOW",
+      "patterns": {
+        "en": ["seizure", "convulsion", "fitting", "epileptic fit", "shaking uncontrollably"],
+        "hi": ["दौरा पड़ा", "मिर्गी", "झटके आ रहे"],
+        "mr": ["फिट आली", "आकडी आली", "झटके येत आहेत"]
+      }
+    },
+    {
+      "id": "rf_dka_signs",
+      "category": "metabolic",
+      "action": "CALL_112_NOW",
+      "patterns": {
+        "en": ["fruity breath", "vomiting with rapid breathing", "fast deep breathing", "vomiting and high sugar"],
+        "hi": ["तेज सांस और उल्टी", "फलों जैसी गंध", "हाई शुगर में उल्टी"],
+        "mr": ["वेगवान श्वास आणि उलट्या", "तोंडाला फळांसारखा वास", "जास्त साखरेत उलट्या"]
+      }
+    },
+    {
+      "id": "rf_severe_hypo",
+      "category": "metabolic",
+      "action": "CALL_112_NOW",
+      "patterns": {
+        "en": ["shaky and sweaty", "sweating and shaking", "cold sweat and dizzy", "very low sugar", "hypoglycemia symptoms"],
+        "hi": ["पसीना और कंपकंपी", "बहुत कम शुगर", "हाथ पैर कांप रहे और पसीना"],
+        "mr": ["घाम येऊन थरथर", "खूप कमी साखर", "हातपाय थरथरून घाम"]
+      }
+    },
+    {
+      "id": "rf_bp_crisis",
+      "category": "cardiac",
+      "action": "CALL_112_NOW",
+      "patterns": {
+        "en": ["bp crisis", "blood pressure very high with chest", "nosebleed with high bp"],
+        "hi": ["बीपी बहुत ज्यादा और सीने में दर्द", "हाई बीपी में नाक से खून"],
+        "mr": ["रक्तदाब खूप जास्त आणि छातीत दुखणे", "उच्च रक्तदाबात नाकातून रक्त"]
+      }
+    }
+  ]
+}
