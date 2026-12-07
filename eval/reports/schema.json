@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plainly Extraction Evaluation Label",
+  "type": "object",
+  "required": ["imageFile", "expected"],
+  "properties": {
+    "imageFile": { "type": "string" },
+    "expected": {
+      "type": "object",
+      "required": ["values"],
+      "properties": {
+        "labName": { "type": "string" },
+        "reportDate": { "type": "string" },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["testCode", "value", "unit"],
+            "properties": {
+              "testCode": {
+                "type": "string",
+                "enum": [
+                  "FASTING_GLUCOSE",
+                  "POSTPRANDIAL_GLUCOSE",
+                  "RANDOM_GLUCOSE",
+                  "HBA1C",
+                  "BP_SYSTOLIC",
+                  "BP_DIASTOLIC"
+                ]
+              },
+              "value": { "type": "number" },
+              "unit": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

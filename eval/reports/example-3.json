@@ -1,0 +1,13 @@
+{
+  "imageFile": "example-3.png",
+  "expected": {
+    "labName": "Sample Diagnostics",
+    "reportDate": "2026-12-01",
+    "values": [
+      { "testCode": "FASTING_GLUCOSE", "value": 108, "unit": "mg/dL" },
+      { "testCode": "HBA1C", "value": 6.1, "unit": "%" },
+      { "testCode": "BP_SYSTOLIC", "value": 128, "unit": "mmHg" },
+      { "testCode": "BP_DIASTOLIC", "value": 82, "unit": "mmHg" }
+    ]
+  }
+}
