@@ -14,24 +14,27 @@ STRICT SAFETY RULES:
 
 let cachedAutoAgentId: string | null = null;
 
-async function findOrAddIndianVoice(apiKey: string): Promise<string> {
+async function findOrAddMarathiVoice(apiKey: string): Promise<string> {
   const headers = { "xi-api-key": apiKey };
 
-  // 1. Check workspace voices for an Indian accent
+  // 1. Check workspace voices for a Marathi or Indian voice
   const voicesRes = await fetch(`${ELEVENLABS_BASE}/voices`, { headers });
   if (voicesRes.ok) {
     const data = (await voicesRes.json()) as {
       voices?: Array<{ voice_id: string; name?: string; labels?: Record<string, string> }>;
     };
     const voices = data.voices ?? [];
-    const indian = voices.find((v) =>
-      JSON.stringify(v.labels ?? {}).toLowerCase().includes("indian"),
+    const marathi = voices.find(
+      (v) =>
+        v.name?.toLowerCase().includes("marathi") ||
+        v.labels?.language === "mr" ||
+        JSON.stringify(v.labels ?? {}).toLowerCase().includes("marathi"),
     );
-    if (indian) return indian.voice_id;
+    if (marathi) return marathi.voice_id;
 
-    // 2. Search shared community library for an Indian voice & add it
+    // 2. Search shared community library for a Marathi voice & add it
     const sharedRes = await fetch(
-      `${ELEVENLABS_BASE}/shared-voices?accent=indian&page_size=5`,
+      `${ELEVENLABS_BASE}/shared-voices?search=marathi&page_size=5`,
       { headers },
     );
     if (sharedRes.ok) {
@@ -45,7 +48,7 @@ async function findOrAddIndianVoice(apiKey: string): Promise<string> {
           {
             method: "POST",
             headers: { ...headers, "Content-Type": "application/json" },
-            body: JSON.stringify({ new_name: `Plainly Indian (${candidate.name})` }),
+            body: JSON.stringify({ new_name: `Plainly Marathi (${candidate.name})` }),
           },
         );
         if (addRes.ok) {
@@ -55,11 +58,14 @@ async function findOrAddIndianVoice(apiKey: string): Promise<string> {
       }
     }
 
-    // Fallback to first available workspace voice
+    // Fallback to Indian or first available workspace voice
+    const indian = voices.find((v) =>
+      JSON.stringify(v.labels ?? {}).toLowerCase().includes("indian"),
+    );
+    if (indian) return indian.voice_id;
     if (voices[0]?.voice_id) return voices[0].voice_id;
   }
 
-  // Standard ElevenLabs default voice fallback
   return "21m00Tcm4TlvDq8ikWAM";
 }
 
@@ -92,7 +98,7 @@ export async function resolveElevenLabsAgentId(apiKey: string): Promise<string> 
     }
   }
 
-  const voiceId = await findOrAddIndianVoice(apiKey);
+  const voiceId = await findOrAddMarathiVoice(apiKey);
 
   const createRes = await fetch(`${ELEVENLABS_BASE}/convai/agents/create`, {
     method: "POST",

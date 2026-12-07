@@ -11,7 +11,7 @@ interface TranscriptEntry {
   text: string;
 }
 
-export function VoiceClient() {
+export function VoiceClient({ compact = false }: { compact?: boolean }) {
   const t = useTranslations("voice");
   const ts = useTranslations("symptoms");
 
@@ -155,11 +155,13 @@ export function VoiceClient() {
   const isConnected = conversation.status === "connected";
 
   return (
-    <div className="max-w-2xl mx-auto py-4 space-y-6">
-      <div className="text-center space-y-1.5">
-        <h1 className="text-2xl font-bold text-slate-900">{t("title")}</h1>
-        <p className="text-xs sm:text-sm text-slate-600">{t("subtitle")}</p>
-      </div>
+    <div className={compact ? "space-y-4" : "max-w-2xl mx-auto py-4 space-y-6"}>
+      {!compact && (
+        <div className="text-center space-y-1.5">
+          <h1 className="text-2xl font-bold text-slate-900">{t("title")}</h1>
+          <p className="text-xs sm:text-sm text-slate-600">{t("subtitle")}</p>
+        </div>
+      )}
 
       {error && (
         <div className="rounded-2xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs font-medium text-rose-700 text-center">
@@ -168,10 +170,14 @@ export function VoiceClient() {
       )}
 
       {/* Glowing Plainly Voice Orb with Mascot */}
-      <div className="plainly-glass rounded-3xl p-8 flex flex-col items-center gap-6">
+      <div
+        className={`plainly-glass rounded-3xl flex flex-col items-center ${
+          compact ? "p-5 gap-4" : "p-8 gap-6"
+        }`}
+      >
         <div className="relative flex items-center justify-center">
           <div
-            className={`w-36 h-36 rounded-full p-1.5 transition-all duration-500 flex items-center justify-center ${
+            className={`${compact ? "w-24 h-24" : "w-36 h-36"} rounded-full p-1.5 transition-all duration-500 flex items-center justify-center ${
               isConnected
                 ? conversation.isSpeaking
                   ? "scale-110 shadow-[0_0_55px_rgba(0,132,255,0.65)]"

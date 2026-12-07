@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Home, FileText, Activity, User, ShieldCheck, LogOut, Mic } from "lucide-react";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { FloatingVoiceWidget } from "./FloatingVoiceWidget";
 
 interface AppShellProps {
   isAuthenticated: boolean;
@@ -102,6 +103,9 @@ export function AppShell({ isAuthenticated, children }: AppShellProps) {
 
       {/* Main Content */}
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 pt-6 pb-32 md:pb-16">{children}</main>
+
+      {/* Floating Voice Assistant Popup (Bottom-Right) */}
+      <FloatingVoiceWidget isAuthenticated={isAuthenticated} />
 
       {/* Persistent Footer Disclaimer + Mobile Bottom Navigation */}
       <div className="fixed bottom-0 inset-x-0 z-30 pointer-events-none">
