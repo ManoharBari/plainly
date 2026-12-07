@@ -1,0 +1,220 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  directUrl  = env("DIRECT_URL")
+  extensions = [vector]
+}
+
+enum Language {
+  en
+  hi
+  mr
+}
+
+enum Sex {
+  male
+  female
+  other
+  prefer_not_to_say
+}
+
+enum ConsentPurpose {
+  process_reports
+  symptom_assistant
+  share_with_llm_provider
+}
+
+enum ReportStatus {
+  UPLOADED
+  EXTRACTING
+  NEEDS_CONFIRMATION
+  CONFIRMED
+  ANALYSED
+  FAILED
+}
+
+enum TestCode {
+  FASTING_GLUCOSE
+  POSTPRANDIAL_GLUCOSE
+  RANDOM_GLUCOSE
+  HBA1C
+  BP_SYSTOLIC
+  BP_DIASTOLIC
+  HEMOGLOBIN
+  WBC_COUNT
+  PLATELET_COUNT
+  RBC_COUNT
+  HEMATOCRIT
+  MCV
+}
+
+model User {
+  id              String           @id @default(cuid())
+  supabaseUserId  String?          @unique
+  phoneHash       String?          @unique
+  language        Language         @default(en)
+  dob             DateTime?
+  sex             Sex?
+  createdAt       DateTime         @default(now())
+
+  healthProfile   HealthProfile?
+  consents        Consent[]
+  auditLogs       AuditLog[]
+  reports         Report[]
+  symptomSessions SymptomSession[]
+}
+
+model HealthProfile {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  conditions  String[] @default([])
+  medications String[] @default([])
+  allergies   String[] @default([])
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Consent {
+  id        String         @id @default(cuid())
+  userId    String
+  purpose   ConsentPurpose
+  grantedAt DateTime       @default(now())
+  revokedAt DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, purpose])
+  @@index([userId])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String
+  action    String
+  resource  String
+  timestamp DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, timestamp])
+}
+
+model Report {
+  id           String        @id @default(cuid())
+  userId       String
+  status       ReportStatus  @default(UPLOADED)
+  storageKey   String?
+  mimeType     String?
+  originalSize Int?
+  labName      String?
+  reportDate   String?
+  errorMessage String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  user     User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  values   ReportValue[]
+  analyses Analysis[]
+
+  @@index([userId])
+  @@index([status])
+}
+
+model ReportValue {
+  id             String   @id @default(cuid())
+  reportId       String
+  testCode       TestCode
+  rawName        String
+  value          Float
+  unit           String
+  referenceRange String?
+  suspicious     Boolean  @default(false)
+  lowConfidence  Boolean  @default(false)
+  confirmed      Boolean  @default(false)
+  createdAt      DateTime @default(now())
+
+  report Report @relation(fields: [reportId], references: [id], onDelete: Cascade)
+
+  @@index([reportId])
+}
+
+model RuleSet {
+  id        String     @id @default(cuid())
+  version   String     @unique
+  createdAt DateTime   @default(now())
+
+  analyses Analysis[]
+}
+
+model Analysis {
+  id             String   @id @default(cuid())
+  reportId       String
+  ruleSetId      String
+  overallBand    String   @default("NORMAL")
+  ruleSetVersion String   @default("1.0.0")
+  modelVersion   String   @default("deterministic")
+  promptVersion  String   @default("explain.v1")
+  language       Language @default(en)
+  payloadJson    Json     @default("{}")
+  translations   Json?
+  createdAt      DateTime @default(now())
+
+  report  Report  @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  ruleSet RuleSet @relation(fields: [ruleSetId], references: [id])
+
+  @@index([reportId])
+  @@index([ruleSetId])
+}
+
+model SymptomSession {
+  id             String          @id @default(cuid())
+  userId         String
+  intakeJson     Json            @default("{}")
+  triageUrgency  String          @default("LOW")
+  isEmergency    Boolean         @default(false)
+  matchedRuleIds String[]        @default([])
+  responseJson   Json?
+  createdAt      DateTime        @default(now())
+
+  user     User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  remedies SessionRemedy[]
+
+  @@index([userId])
+}
+
+model KnowledgeItem {
+  id                String                      @id @default(cuid())
+  slug              String                      @unique
+  tags              String[]                    @default([])
+  isHerbal          Boolean                     @default(false)
+  remedyText        Json                        @default("{}")
+  contraindications Json                        @default("{}")
+  source            String                      @default("TODO")
+  reviewer          String?
+  reviewStatus      String                      @default("pending_review")
+  embedding         Unsupported("vector(1536)")?
+  createdAt         DateTime                    @default(now())
+  updatedAt         DateTime                    @updatedAt
+
+  sessionRemedies SessionRemedy[]
+
+  @@index([reviewStatus])
+}
+
+model SessionRemedy {
+  id              String @id @default(cuid())
+  sessionId       String
+  knowledgeItemId String
+
+  session       SymptomSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  knowledgeItem KnowledgeItem  @relation(fields: [knowledgeItemId], references: [id])
+
+  @@index([sessionId])
+  @@index([knowledgeItemId])
+}
