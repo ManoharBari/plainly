@@ -34,8 +34,8 @@ export function AppShell({ isAuthenticated, children }: AppShellProps) {
     <div className="min-h-screen flex flex-col">
       {/* Top Header */}
       <header className="sticky top-0 z-30 backdrop-blur-md bg-white/70 border-b border-sky-100/70">
-        <div className="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-          <Link href="/" className="flex items-center gap-2.5 group">
+        <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
             <img
               src="/logo.jpg"
               alt="Plainly"
@@ -46,7 +46,29 @@ export function AppShell({ isAuthenticated, children }: AppShellProps) {
             </span>
           </Link>
 
-          <div className="flex items-center gap-2.5">
+          {/* Desktop Navigation (centered in header, matching Plainly design) */}
+          <nav aria-label="Desktop primary" className="hidden md:flex items-center gap-1">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
+                    active
+                      ? "plainly-blue-glow text-white"
+                      : "text-slate-600 hover:text-sky-600 hover:bg-white/70"
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2.5 shrink-0">
             <LanguageSwitcher />
             {isAuthenticated ? (
               <>
@@ -79,14 +101,14 @@ export function AppShell({ isAuthenticated, children }: AppShellProps) {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 max-w-4xl w-full mx-auto px-4 pt-6 pb-32">{children}</main>
+      <main className="flex-1 max-w-4xl w-full mx-auto px-4 pt-6 pb-32 md:pb-16">{children}</main>
 
       {/* Persistent Footer Disclaimer + Mobile Bottom Navigation */}
       <div className="fixed bottom-0 inset-x-0 z-30 pointer-events-none">
-        <div className="max-w-md mx-auto px-4 pb-3 flex flex-col items-center gap-2">
+        <div className="max-w-lg mx-auto px-3 pb-3 flex flex-col items-center gap-2">
           <nav
-            aria-label="Primary"
-            className="pointer-events-auto w-full plainly-glass rounded-full px-2 py-1.5 flex items-center justify-around shadow-lg"
+            aria-label="Mobile primary"
+            className="md:hidden pointer-events-auto w-full plainly-glass rounded-full px-1.5 py-1.5 flex items-center justify-around shadow-lg"
           >
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -95,13 +117,13 @@ export function AppShell({ isAuthenticated, children }: AppShellProps) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex flex-col sm:flex-row items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                  className={`flex flex-col sm:flex-row items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all ${
                     active
                       ? "plainly-blue-glow text-white"
                       : "text-slate-600 hover:text-sky-600"
                   }`}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className="w-4 h-4 shrink-0" />
                   <span>{item.label}</span>
                 </Link>
               );

@@ -1,0 +1,57 @@
+{
+  "version": "1.0.0",
+  "reviewStatus": "pending_review",
+  "disclaimer": "PLACEHOLDER SPECIALIST DIRECTORY PENDING VERIFICATION. Use to find the right medical specialty for consultation.",
+  "doctors": [
+    {
+      "id": "doc_gen_physician",
+      "specialty": "General Physician",
+      "roleTitle": "MBBS, MD (General Medicine) — Primary Care",
+      "focusTags": ["general", "fever", "mild_cough", "fatigue", "hydration", "lifestyle"],
+      "consultationNote": "Best first stop for mild-to-moderate symptoms, fever, or reviewing overall lab reports.",
+      "teleconsultSupported": true,
+      "source": "Plainly Sample Directory (Pending Review)",
+      "reviewStatus": "pending_review"
+    },
+    {
+      "id": "doc_diabetologist",
+      "specialty": "Diabetologist / Endocrinologist",
+      "roleTitle": "MD, DM (Endocrinology) — Blood Sugar & Metabolic Care",
+      "focusTags": ["blood_sugar", "diabetes", "hba1c", "fasting_glucose"],
+      "consultationNote": "Recommended when fasting/post-meal sugar or HbA1c readings are in Watch or See Doctor range.",
+      "teleconsultSupported": true,
+      "source": "Plainly Sample Directory (Pending Review)",
+      "reviewStatus": "pending_review"
+    },
+    {
+      "id": "doc_cardiologist",
+      "specialty": "Cardiologist",
+      "roleTitle": "MD, DM (Cardiology) — Blood Pressure & Heart Health",
+      "focusTags": ["blood_pressure", "hypertension", "bp_systolic", "bp_diastolic"],
+      "consultationNote": "Recommended for persistent elevated blood pressure or cardiovascular risk review.",
+      "teleconsultSupported": true,
+      "source": "Plainly Sample Directory (Pending Review)",
+      "reviewStatus": "pending_review"
+    },
+    {
+      "id": "doc_hematologist",
+      "specialty": "Hematologist / Internal Medicine",
+      "roleTitle": "MD, DM (Clinical Hematology) — Blood Counts (CBC)",
+      "focusTags": ["cbc", "hemoglobin", "wbc", "platelets", "anemia", "fatigue"],
+      "consultationNote": "Recommended when Hemoglobin, WBC, Platelet, or MCV values on a CBC report need evaluation.",
+      "teleconsultSupported": true,
+      "source": "Plainly Sample Directory (Pending Review)",
+      "reviewStatus": "pending_review"
+    },
+    {
+      "id": "doc_neurologist",
+      "specialty": "Neurologist",
+      "roleTitle": "MD, DM (Neurology) — Headaches & Nerve Symptoms",
+      "focusTags": ["headache", "dizziness", "migraine"],
+      "consultationNote": "Recommended for recurring headaches, dizziness, or nerve-related symptoms.",
+      "teleconsultSupported": true,
+      "source": "Plainly Sample Directory (Pending Review)",
+      "reviewStatus": "pending_review"
+    }
+  ]
+}

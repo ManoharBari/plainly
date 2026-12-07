@@ -3,6 +3,7 @@ import { prisma } from "@plainly/db";
 import { getSessionUserId } from "@/lib/auth/session";
 import { requireConsent } from "@/lib/consent";
 import { recordAuditLog } from "@/lib/audit";
+import { resolveElevenLabsAgentId } from "@/lib/elevenlabsAgent";
 
 function deriveAgeGroup(dob: Date | null): "young_adult" | "adult" | "older_adult" | "unknown" {
   if (!dob) return "unknown";
@@ -26,13 +27,25 @@ export async function GET(): Promise<NextResponse> {
   const blocked = await requireConsent(userId, "share_with_llm_provider");
   if (blocked) return blocked;
 
-  const apiKey = process.env.ELEVENLABS_API_KEY;
-  const agentId = process.env.ELEVENLABS_AGENT_ID;
-  if (!apiKey || !agentId) {
+  const apiKey = process.env.ELEVENLABS_API_KEY?.trim();
+  if (!apiKey) {
     return NextResponse.json(
       {
         error: "ELEVENLABS_NOT_CONFIGURED",
-        message: "ELEVENLABS_API_KEY and ELEVENLABS_AGENT_ID must be configured on the server.",
+        message: "ELEVENLABS_API_KEY must be configured on the server.",
+      },
+      { status: 503 },
+    );
+  }
+
+  let agentId: string;
+  try {
+    agentId = await resolveElevenLabsAgentId(apiKey);
+  } catch (err) {
+    return NextResponse.json(
+      {
+        error: "ELEVENLABS_NOT_CONFIGURED",
+        message: (err as Error).message,
       },
       { status: 503 },
     );

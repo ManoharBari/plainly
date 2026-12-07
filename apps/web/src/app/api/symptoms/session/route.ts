@@ -4,7 +4,9 @@ import { prisma, type Prisma } from "@plainly/db";
 import {
   checkRedFlags,
   classifyIntakeUrgency,
+  extractContextTags,
   filterContraindicatedRemedies,
+  matchRelatedDoctors,
   type KnowledgeItemCandidate,
 } from "@plainly/rules";
 import { SymptomComposerService } from "@plainly/ai";
@@ -63,7 +65,7 @@ export async function POST(req: Request): Promise<NextResponse> {
           analyses: {
             orderBy: { createdAt: "desc" },
             take: 1,
-            select: { overallBand: true },
+            select: { overallBand: true, payloadJson: true },
           },
         },
       },
@@ -73,7 +75,14 @@ export async function POST(req: Request): Promise<NextResponse> {
   const profileMeds = intake.currentMedicines ?? user?.healthProfile?.medications ?? [];
   const profileConditions = user?.healthProfile?.conditions ?? [];
   const profileAllergies = user?.healthProfile?.allergies ?? [];
-  const latestBand = user?.reports[0]?.analyses[0]?.overallBand ?? null;
+  const latestAnalysis = user?.reports[0]?.analyses[0];
+  const latestBand = latestAnalysis?.overallBand ?? null;
+  const latestPayload = (latestAnalysis?.payloadJson ?? {}) as {
+    classifications?: Array<{ testCode: string; band: string }>;
+  };
+  const abnormalTestCodes = (latestPayload.classifications ?? [])
+    .filter((c) => c.band !== "NORMAL" && c.band !== "UNSUPPORTED")
+    .map((c) => c.testCode);
 
   // 1. Red-flag check ALWAYS runs before any AI call
   const redFlags = checkRedFlags(
@@ -131,6 +140,12 @@ export async function POST(req: Request): Promise<NextResponse> {
 
   const demoMode = process.env.DEMO_MODE === "true";
   const lang = (user?.language ?? "en") as Language;
+  const contextTags = extractContextTags({
+    symptomText: intake.symptomText,
+    conditions: profileConditions,
+    abnormalTestCodes,
+  });
+  const relatedDoctors = matchRelatedDoctors(contextTags, 3);
 
   let selectedItems: KnowledgeItemCandidate[] = [];
   if (urgency === "LOW") {
@@ -154,16 +169,25 @@ export async function POST(req: Request): Promise<NextResponse> {
       reviewStatus: row.reviewStatus,
     }));
 
-    selectedItems = filterContraindicatedRemedies(
+    const filtered = filterContraindicatedRemedies(
       candidates,
       {
         conditions: profileConditions,
         medications: profileMeds,
         allergies: profileAllergies,
-        pregnant: intake.pregnant,
+        pregnant: isPregnant,
       },
       { demoMode },
-    ).slice(0, 4);
+    );
+
+    const tagSet = new Set(contextTags);
+    selectedItems = filtered
+      .sort((a, b) => {
+        const scoreA = a.tags.filter((t) => tagSet.has(t)).length;
+        const scoreB = b.tags.filter((t) => tagSet.has(t)).length;
+        return scoreB - scoreA;
+      })
+      .slice(0, 4);
   }
 
   const composer = new SymptomComposerService();
@@ -214,6 +238,11 @@ export async function POST(req: Request): Promise<NextResponse> {
     urgency,
     demoMode,
     hasPendingReviewContent,
+    contextSummary: {
+      usedProfileContext: profileConditions.length > 0 || profileMeds.length > 0,
+      abnormalTestsCount: abnormalTestCodes.length,
+    },
+    relatedDoctors,
     result: composed.output,
   });
 }

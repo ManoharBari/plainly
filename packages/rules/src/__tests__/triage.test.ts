@@ -2,7 +2,9 @@ import { describe, it, expect } from "vitest";
 import {
   checkRedFlags,
   classifyIntakeUrgency,
+  extractContextTags,
   filterContraindicatedRemedies,
+  matchRelatedDoctors,
   type KnowledgeItemCandidate,
 } from "../index";
 
@@ -223,5 +225,24 @@ describe("Contraindication & approval filter", () => {
       { demoMode: true },
     );
     expect(dizzyPregnant.map((i) => i.slug)).toEqual(["pending-hydration"]);
+  });
+});
+
+describe("Profile & report context doctor matching", () => {
+  it("matches relevant specialist profiles from symptoms, conditions, and lab readings", () => {
+    const tags = extractContextTags({
+      symptomText: "Feeling tired and mild headache",
+      conditions: ["Type 2 Diabetes"],
+      abnormalTestCodes: ["HEMOGLOBIN"],
+    });
+    expect(tags).toContain("blood_sugar");
+    expect(tags).toContain("cbc");
+    expect(tags).toContain("headache");
+
+    const doctors = matchRelatedDoctors(tags, 3);
+    expect(doctors).toHaveLength(3);
+    const specialties = doctors.map((d) => d.specialty);
+    expect(specialties).toContain("Hematologist / Internal Medicine");
+    expect(specialties).toContain("Diabetologist / Endocrinologist");
   });
 });

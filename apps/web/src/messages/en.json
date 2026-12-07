@@ -15,7 +15,7 @@
     "consent": "Consent"
   },
   "home": {
-    "badge": "New · Health Companion for India",
+    "badge": "New · Health Companion for You",
     "heroTitleAccent": "Plainly",
     "heroTitleRest": "Understand Your Health",
     "heroSubtitle": "Plain-language explanations for blood sugar and blood pressure reports, plus safe symptom guidance in English, Hindi, and Marathi.",
@@ -199,6 +199,10 @@
     "submitIntake": "Get Safe Guidance",
     "demoBanner": "Demo content, not clinically reviewed",
     "remediesTitle": "Safe Lifestyle Suggestions",
+    "doctorsTitle": "Related Doctors to Consult",
+    "doctorsDisclaimer": "Sample specialist directory — pending clinical verification.",
+    "teleconsultAvailable": "Teleconsult / In-person",
+    "contextMatched": "Tailored using your health profile and latest lab readings.",
     "seeDoctorIfTitle": "See a doctor if:",
     "startOver": "Check Another Symptom"
   },

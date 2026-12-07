@@ -2,13 +2,21 @@
 
 import { useState, type FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Mic, MicOff, Send, PhoneCall, AlertOctagon, ShieldAlert, CheckCircle2 } from "lucide-react";
+import { Mic, MicOff, Send, PhoneCall, AlertOctagon, ShieldAlert, CheckCircle2, Stethoscope } from "lucide-react";
 
 interface SymptomComposerResult {
   summary: string;
   remedies: Array<{ slug: string; text: string }>;
   seeDoctorIf: string[];
   disclaimer: string;
+}
+
+interface RelatedDoctor {
+  id: string;
+  specialty: string;
+  roleTitle: string;
+  consultationNote: string;
+  teleconsultSupported: boolean;
 }
 
 interface SpeechRecognitionEventLike {
@@ -46,6 +54,8 @@ export function SymptomsClient({
 
   // Result state
   const [demoBanner, setDemoBanner] = useState(false);
+  const [contextMatched, setContextMatched] = useState(false);
+  const [relatedDoctors, setRelatedDoctors] = useState<RelatedDoctor[]>([]);
   const [result, setResult] = useState<SymptomComposerResult | null>(null);
 
   function startVoiceInput(): void {
@@ -114,6 +124,8 @@ export function SymptomsClient({
           isEmergency: boolean;
           demoMode: boolean;
           hasPendingReviewContent: boolean;
+          contextSummary?: { usedProfileContext: boolean; abnormalTestsCount: number };
+          relatedDoctors?: RelatedDoctor[];
           result: SymptomComposerResult | null;
         };
         if (data.isEmergency) {
@@ -121,6 +133,13 @@ export function SymptomsClient({
           return;
         }
         setDemoBanner(data.demoMode && data.hasPendingReviewContent);
+        setContextMatched(
+          Boolean(
+            data.contextSummary?.usedProfileContext ||
+              (data.contextSummary?.abnormalTestsCount ?? 0) > 0,
+          ),
+        );
+        setRelatedDoctors(data.relatedDoctors ?? []);
         setResult(data.result);
         setStep("result");
       }
@@ -174,9 +193,23 @@ export function SymptomsClient({
         )}
 
         <div className="plainly-glass rounded-3xl p-6 space-y-3">
-          <p className="text-sm sm:text-base font-medium text-slate-800 leading-relaxed">
-            {result.summary}
-          </p>
+          <div className="flex items-start gap-3">
+            <img
+              src="/mascot.jpg"
+              alt="Plainly Mascot"
+              className="w-10 h-10 rounded-full object-cover shrink-0 border-2 border-white shadow-xs"
+            />
+            <div className="space-y-1.5">
+              <p className="text-sm sm:text-base font-medium text-slate-800 leading-relaxed">
+                {result.summary}
+              </p>
+              {contextMatched && (
+                <span className="inline-block px-2.5 py-0.5 rounded-full bg-sky-50 text-[#0084ff] text-[11px] font-semibold">
+                  {t("contextMatched")}
+                </span>
+              )}
+            </div>
+          </div>
         </div>
 
         {result.remedies.length > 0 && (
@@ -191,6 +224,41 @@ export function SymptomsClient({
                 <p className="text-xs sm:text-sm text-slate-700">{rem.text}</p>
               </div>
             ))}
+          </div>
+        )}
+
+        {relatedDoctors.length > 0 && (
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-sm font-bold text-slate-900">{t("doctorsTitle")}</h2>
+              <span className="text-[11px] text-slate-500">{t("doctorsDisclaimer")}</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {relatedDoctors.map((doc) => (
+                <div
+                  key={doc.id}
+                  className="plainly-glass rounded-3xl p-4 space-y-2 border border-sky-100"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-9 h-9 rounded-2xl bg-sky-50 text-[#0084ff] flex items-center justify-center shrink-0">
+                        <Stethoscope className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <p className="text-sm font-bold text-slate-900">{doc.specialty}</p>
+                        <p className="text-[11px] text-slate-500">{doc.roleTitle}</p>
+                      </div>
+                    </div>
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed">{doc.consultationNote}</p>
+                  {doc.teleconsultSupported && (
+                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold">
+                      {t("teleconsultAvailable")}
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
