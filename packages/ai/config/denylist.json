@@ -1,0 +1,75 @@
+{
+  "medicines": [
+    "metformin",
+    "glimepiride",
+    "gliclazide",
+    "glipizide",
+    "sitagliptin",
+    "vildagliptin",
+    "empagliflozin",
+    "dapagliflozin",
+    "pioglitazone",
+    "insulin",
+    "amlodipine",
+    "telmisartan",
+    "losartan",
+    "olmesartan",
+    "valsartan",
+    "ramipril",
+    "enalapril",
+    "lisinopril",
+    "atenolol",
+    "metoprolol",
+    "bisoprolol",
+    "nebivolol",
+    "hydrochlorothiazide",
+    "chlorthalidone",
+    "furosemide",
+    "atorvastatin",
+    "rosuvastatin",
+    "aspirin",
+    "clopidogrel",
+    "paracetamol",
+    "ibuprofen",
+    "ozempic",
+    "semaglutide",
+    "glycomet",
+    "telma",
+    "amlong"
+  ],
+  "dosageRegexes": [
+    "\\b\\d+(?:\\.\\d+)?\\s*(?:mg(?!\\/dl)|mcg|ug|ml|iu|units?)\\b",
+    "\\b(?:tablet|tablets|tab|tabs|capsule|capsules|cap|caps|pill|pills|dose|dosage|prescribe|prescription|rx)\\b",
+    "\\b(?:once|twice|thrice)\\s+daily\\b",
+    "\\b(?:take|start|stop|increase|decrease)\\s+(?:your\\s+)?(?:medication|medicine|medicines|tablet|pill)\\b"
+  ],
+  "diagnosisPhrases": {
+    "en": [
+      "you have diabetes",
+      "you are diabetic",
+      "you have prediabetes",
+      "you are prediabetic",
+      "you have hypertension",
+      "you are hypertensive",
+      "you have high blood pressure disease",
+      "diagnosed with",
+      "this confirms diabetes",
+      "this confirms hypertension",
+      "my diagnosis is"
+    ],
+    "hi": [
+      "आपको मधुमेह है",
+      "आपको डायबिटीज है",
+      "आपको शुगर की बीमारी है",
+      "आपको उच्च रक्तचाप है",
+      "आपको हाई बीपी की बीमारी है",
+      "निदान किया गया है"
+    ],
+    "mr": [
+      "तुम्हाला मधुमेह आहे",
+      "तुम्हाला डायबिटीज आहे",
+      "तुम्हाला उच्च रक्तदाब आहे",
+      "निदान झाले आहे"
+    ]
+  }
+}
