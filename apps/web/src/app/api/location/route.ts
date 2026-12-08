@@ -2,8 +2,7 @@ import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getSessionUserId } from "@/lib/auth/session";
-
-export const LOCATION_COOKIE_NAME = "plainly_location";
+import { LOCATION_COOKIE_NAME } from "@/lib/location";
 
 const LocationPayloadSchema = z
   .object({

@@ -16,7 +16,7 @@ import type { Language } from "@plainly/shared";
 import { getSessionUserId } from "@/lib/auth/session";
 import { requireConsent } from "@/lib/consent";
 import { recordAuditLog } from "@/lib/audit";
-import { LOCATION_COOKIE_NAME } from "@/app/api/location/route";
+import { LOCATION_COOKIE_NAME } from "@/lib/location";
 
 const LocationSchema = z.object({
   city: z.string().trim().min(1).max(80).optional(),

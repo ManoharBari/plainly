@@ -4,6 +4,7 @@ export interface StoredUserLocation {
   lng?: number;
 }
 
+export const LOCATION_COOKIE_NAME = "plainly_location";
 export const LOCATION_STORAGE_KEY = "plainly_location";
 export const LOCATION_DISMISSED_KEY = "plainly_location_prompt_dismissed";
 export const LOCATION_UPDATED_EVENT = "plainly:location-updated";
