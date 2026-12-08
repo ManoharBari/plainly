@@ -1,8 +1,24 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Mic, MicOff, Send, PhoneCall, AlertOctagon, ShieldAlert, CheckCircle2, Stethoscope } from "lucide-react";
+import {
+  Mic,
+  MicOff,
+  Send,
+  PhoneCall,
+  AlertOctagon,
+  ShieldAlert,
+  CheckCircle2,
+  Stethoscope,
+  MapPin,
+} from "lucide-react";
+import {
+  LOCATION_UPDATED_EVENT,
+  readStoredLocation,
+  type StoredUserLocation,
+} from "@/lib/location";
+import { OPEN_LOCATION_MODAL_EVENT } from "@/components/LocationPromptModal";
 
 interface SymptomComposerResult {
   summary: string;
@@ -16,6 +32,10 @@ interface RelatedDoctor {
   specialty: string;
   roleTitle: string;
   consultationNote: string;
+  clinicName?: string;
+  area?: string;
+  city?: string;
+  distanceKm?: number;
   teleconsultSupported: boolean;
 }
 
@@ -57,6 +77,14 @@ export function SymptomsClient({
   const [contextMatched, setContextMatched] = useState(false);
   const [relatedDoctors, setRelatedDoctors] = useState<RelatedDoctor[]>([]);
   const [result, setResult] = useState<SymptomComposerResult | null>(null);
+  const [userLocation, setUserLocation] = useState<StoredUserLocation | null>(null);
+
+  useEffect(() => {
+    setUserLocation(readStoredLocation());
+    const onUpdated = () => setUserLocation(readStoredLocation());
+    window.addEventListener(LOCATION_UPDATED_EVENT, onUpdated);
+    return () => window.removeEventListener(LOCATION_UPDATED_EVENT, onUpdated);
+  }, []);
 
   function startVoiceInput(): void {
     const win = window as unknown as {
@@ -117,6 +145,7 @@ export function SymptomsClient({
           hasFever,
           pregnant,
           recentReadingNote: recentReadingNote || undefined,
+          location: userLocation ?? undefined,
         }),
       });
       if (res.ok) {
@@ -229,12 +258,26 @@ export function SymptomsClient({
 
         {relatedDoctors.length > 0 && (
           <div className="space-y-3">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-bold text-slate-900">{t("doctorsTitle")}</h2>
-              <span className="text-[11px] text-slate-500">{t("doctorsDisclaimer")}</span>
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event(OPEN_LOCATION_MODAL_EVENT))}
+                className="inline-flex items-center gap-1 text-[11px] font-medium text-[#0084ff] hover:underline cursor-pointer"
+              >
+                <MapPin className="w-3 h-3" />
+                <span>
+                  {userLocation?.city
+                    ? t("nearCity", { city: userLocation.city })
+                    : userLocation?.lat !== undefined
+                      ? t("nearGps")
+                      : t("setLocationForNearest")}
+                </span>
+              </button>
             </div>
+            <p className="text-[11px] text-slate-500">{t("doctorsDisclaimer")}</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {relatedDoctors.map((doc) => (
+              {relatedDoctors.map((doc, idx) => (
                 <div
                   key={doc.id}
                   className="plainly-glass rounded-3xl p-4 space-y-2 border border-sky-100"
@@ -249,7 +292,21 @@ export function SymptomsClient({
                         <p className="text-[11px] text-slate-500">{doc.roleTitle}</p>
                       </div>
                     </div>
+                    {idx === 0 && doc.distanceKm !== undefined && (
+                      <span className="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-bold shrink-0">
+                        {t("nearestBadge")}
+                      </span>
+                    )}
                   </div>
+                  {(doc.clinicName || doc.city) && (
+                    <div className="flex items-center gap-1.5 text-[11px] text-slate-600">
+                      <MapPin className="w-3.5 h-3.5 text-sky-500 shrink-0" />
+                      <span>
+                        {[doc.clinicName, doc.area, doc.city].filter(Boolean).join(", ")}
+                        {doc.distanceKm !== undefined ? ` • ${doc.distanceKm} km` : ""}
+                      </span>
+                    </div>
+                  )}
                   <p className="text-xs text-slate-600 leading-relaxed">{doc.consultationNote}</p>
                   {doc.teleconsultSupported && (
                     <span className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold">

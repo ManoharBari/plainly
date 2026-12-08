@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma, type Prisma } from "@plainly/db";
@@ -8,12 +9,20 @@ import {
   filterContraindicatedRemedies,
   matchRelatedDoctors,
   type KnowledgeItemCandidate,
+  type UserLocation,
 } from "@plainly/rules";
 import { SymptomComposerService } from "@plainly/ai";
 import type { Language } from "@plainly/shared";
 import { getSessionUserId } from "@/lib/auth/session";
 import { requireConsent } from "@/lib/consent";
 import { recordAuditLog } from "@/lib/audit";
+import { LOCATION_COOKIE_NAME } from "@/app/api/location/route";
+
+const LocationSchema = z.object({
+  city: z.string().trim().min(1).max(80).optional(),
+  lat: z.number().min(-90).max(90).optional(),
+  lng: z.number().min(-180).max(180).optional(),
+});
 
 const SymptomSessionInputSchema = z.object({
   symptomText: z.string().trim().min(1).max(2000),
@@ -23,6 +32,7 @@ const SymptomSessionInputSchema = z.object({
   currentMedicines: z.array(z.string().trim().min(1)).max(30).optional(),
   pregnant: z.boolean().optional(),
   recentReadingNote: z.string().trim().max(200).optional(),
+  location: LocationSchema.optional(),
 });
 
 export async function POST(req: Request): Promise<NextResponse> {
@@ -145,7 +155,21 @@ export async function POST(req: Request): Promise<NextResponse> {
     conditions: profileConditions,
     abnormalTestCodes,
   });
-  const relatedDoctors = matchRelatedDoctors(contextTags, 3);
+  let userLocation: UserLocation | null = intake.location ?? null;
+  if (!userLocation) {
+    const cookieStore = await cookies();
+    const rawLoc = cookieStore.get(LOCATION_COOKIE_NAME)?.value;
+    if (rawLoc) {
+      try {
+        const parsedLoc = LocationSchema.safeParse(JSON.parse(rawLoc));
+        if (parsedLoc.success) userLocation = parsedLoc.data;
+      } catch {
+        // Ignore invalid cookie
+      }
+    }
+  }
+
+  const relatedDoctors = matchRelatedDoctors(contextTags, 3, userLocation);
 
   let selectedItems: KnowledgeItemCandidate[] = [];
   if (urgency === "LOW") {

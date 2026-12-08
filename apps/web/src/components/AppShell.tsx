@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { Home, FileText, Activity, User, ShieldCheck, LogOut, Mic } from "lucide-react";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { FloatingVoiceWidget } from "./FloatingVoiceWidget";
+import { LocationPromptModal } from "./LocationPromptModal";
 
 interface AppShellProps {
   isAuthenticated: boolean;
@@ -139,6 +140,8 @@ export function AppShell({ isAuthenticated, children }: AppShellProps) {
           </p>
         </div>
       </div>
+
+      <LocationPromptModal isAuthenticated={isAuthenticated} />
     </div>
   );
 }

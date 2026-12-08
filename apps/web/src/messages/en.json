@@ -202,6 +202,10 @@
     "doctorsTitle": "Related Doctors to Consult",
     "doctorsDisclaimer": "Sample specialist directory — pending clinical verification.",
     "teleconsultAvailable": "Teleconsult / In-person",
+    "nearestBadge": "Nearest",
+    "nearCity": "Near {city} (Change)",
+    "nearGps": "Using GPS location (Change)",
+    "setLocationForNearest": "Set location for nearest doctors",
     "contextMatched": "Tailored using your health profile and latest lab readings.",
     "seeDoctorIfTitle": "See a doctor if:",
     "startOver": "Check Another Symptom"
@@ -221,5 +225,17 @@
     "notConfigured": "Voice agent is not configured yet. Please set ELEVENLABS_AGENT_ID in your .env file.",
     "connectionFailed": "Could not connect to the voice service. Please try again.",
     "micOrConnectionError": "Microphone permission is needed for voice chat."
+  },
+  "location": {
+    "promptTitle": "Share Your Location",
+    "promptSubtitle": "Helps us suggest the nearest doctor profiles for your symptoms.",
+    "useGps": "Use Current Location (GPS)",
+    "detecting": "Detecting your location...",
+    "gpsUnsupported": "Location detection is not supported in this browser. Please choose a city below.",
+    "gpsDenied": "Location permission was denied. Please choose or enter your city below.",
+    "orSelectCity": "Or select your city",
+    "cityPlaceholder": "Enter your city (e.g. Pune, Nagpur)...",
+    "save": "Save",
+    "skip": "Skip for now"
   }
 }

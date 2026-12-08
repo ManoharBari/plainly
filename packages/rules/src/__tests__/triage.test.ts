@@ -245,4 +245,20 @@ describe("Profile & report context doctor matching", () => {
     expect(specialties).toContain("Hematologist / Internal Medicine");
     expect(specialties).toContain("Diabetologist / Endocrinologist");
   });
+
+  it("picks the nearest clinic per specialty when userLocation is provided", () => {
+    const puneDoctors = matchRelatedDoctors(["blood_sugar", "general"], 2, {
+      city: "Pune",
+      lat: 18.5204,
+      lng: 73.8567,
+    });
+    expect(puneDoctors[0]?.city).toBe("Pune");
+    expect(typeof puneDoctors[0]?.distanceKm).toBe("number");
+    expect((puneDoctors[0]?.distanceKm ?? 999) < 20).toBe(true);
+
+    const mumbaiDoctors = matchRelatedDoctors(["blood_pressure", "general"], 2, {
+      city: "Mumbai",
+    });
+    expect(mumbaiDoctors[0]?.city).toBe("Mumbai");
+  });
 });
